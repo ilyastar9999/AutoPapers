@@ -4,3 +4,5 @@ build
 result
 tablesus
 main.spec
+.venv
+results

@@ -1,0 +1,28 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": true,
+    "use_reloader": true,
+    "threaded": true
+  },
+  "files": {
+    "max_upload_size_mb": 100,
+    "uploads_dir": "uploads",
+    "results_dir": "results",
+    "allowed_excel_formats": [".xls"],
+    "allowed_pptx_formats": [".pptx"],
+    "cleanup_on_startup": false
+  },
+  "features": {
+    "cors_enabled": true,
+    "allow_all_origins": true,
+    "enable_api": true,
+    "enable_web_ui": true
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": null
+  }
+}

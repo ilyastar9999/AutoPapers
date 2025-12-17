@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPapers - Badge Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AutoPapers</h1>
+            <p>Automated Badge & Certificate Generator</p>
+        </header>
+        <main>
+            <section class="section">
+                <h2>Добро пожаловать в AutoPapers!</h2>
+                <p>Этот инструмент поможет вам автоматически создавать бейджи и сертификаты на основе предоставленных данных.</p>
+                <br>
+                <p>Правила использования:</p>
+                <ul>
+                    <li>Из таблицы Excel будут взяты данные только из первого листа.</li>
+                    <li>Столбцы заполняются в следующем порядке: Фамилия, Имя, Отчество, Класс(или иные данные для разграничения участников), Пожелания(опционально).</li>
+                    <li>В Шаблоне будут заменяться поля в таком формате: {F} - Фамилия, {I} - Имя, {O} - Отчество, {C} - Класс, {W} - Пожелания.</li>
+                </p>
+            </section>
+            <!-- File Upload Section -->
+            <section class="section">
+                <h2>1. Загрузите файлы</h2>
+                
+                <div class="upload-area">
+                    <div class="upload-item">
+                        <h3>Таблица Excel</h3>
+                        <p class="subtitle">.xls формат обязателен</p>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="excelInput" accept=".xls" />
+                            <label for="excelInput" class="file-label">Выбрать файл</label>
+                        </div>
+                        <div id="excelStatus" class="status"></div>
+                    </div>
+
+                    <div class="upload-item">
+                        <h3>Шаблон PowerPoint</h3>
+                        <p class="subtitle">.pptx формат обязателен</p>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="pptxInput" accept=".pptx" />
+                            <label for="pptxInput" class="file-label">Выбрать файл</label>
+                        </div>
+                        <div id="pptxStatus" class="status"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration Section -->
+            <section class="section">
+                <h2>2. Настройка параметров</h2>
+                
+                <div class="config-area">
+                    <div class="config-item">
+                        <label for="sheetSelect">Выберите лист Excel:</label>
+                        <select id="sheetSelect" disabled>
+                            <option value="0">-- Лист 1 (по умолчанию) --</option>
+                        </select>
+                    </div>
+
+                    <div class="config-item">
+                        <label for="classSelect">Выберите класс:</label>
+                        <select id="classSelect" disabled>
+                            <option value="">-- Выберите класс --</option>
+                        </select>
+                    </div>
+
+                    <div class="config-item checkbox">
+                        <input type="checkbox" id="allClassesCheckbox" />
+                        <label for="allClassesCheckbox">Генерировать для всех классов</label>
+                    </div>
+
+                    <div class="config-item">
+                        <label for="slideSelect">Выберите шаблон слайда:</label>
+                        <select id="slideSelect" disabled>
+                            <option value="">-- Выберите слайд --</option>
+                        </select>
+                    </div>
+
+                    <div class="config-item">
+                        <label for="capsSelect">Регистр имён:</label>
+                        <select id="capsSelect">
+                            <option value="upper">ЗАГЛАВНЫЕ БУКВЫ</option>
+                            <option value="normal">Как в таблице</option>
+                            <option value="title">Каждое Слово С Заглавной</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Section -->
+            <section class="section">
+                <h2>3. Генерация бейджей</h2>
+                <button id="generateBtn" class="btn btn-primary" disabled>Генерировать бейджи</button>
+                <div id="generateStatus" class="status"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="section">
+                <h2>4. Скачать результаты</h2>
+                <div id="resultsList" class="results-list"></div>
+                <button id="cleanupBtn" class="btn btn-secondary">Очистить все файлы</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 AutoPapers. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

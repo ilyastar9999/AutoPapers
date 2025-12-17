@@ -57,7 +57,7 @@ def interface_badges():
     screen_width = window.winfo_screenwidth()
     screen_height = window.winfo_screenheight()
     width = 320
-    height = 300
+    height = 350
     x = (screen_width/2) - (width/2)
     y = (screen_height/2) - (height/2)
     window.geometry('%dx%d+%d+%d' % (width, height, x, y))
@@ -83,6 +83,20 @@ def interface_badges():
     current_file_pptx = Label(frame_addfile_pptx, text="{}".format(config["filename_pptx"]), relief="groove", anchor=CENTER)
     current_file_pptx.place(x=3, y=3, width=170, height=50)
 
+    #Блок, отвечающий за выбор листа Excel
+    from get_excel_list import get_sheet_names
+    try:
+        sheets_raw = get_sheet_names(config['filepath_xls'])
+    except:
+        sheets_raw = ["Лист1"]
+    frame_sheet = LabelFrame(text='Лист Excel')
+    frame_sheet.place(width=150, height=45, x=10, y=160)
+    variable_sheet = StringVar()
+    sheets_with_index = [f"{i+1}. {sheet}" for i, sheet in enumerate(sheets_raw)]
+    variable_sheet.set(sheets_with_index[0] if sheets_with_index else "Лист1")
+    choose_sheet = OptionMenu(frame_sheet, variable_sheet, *sheets_with_index, command=lambda val: edit_config("sheet_index", int(val.split('.')[0])-1))
+    choose_sheet.place(width=135, x=5)
+
     #Блок, отвечающий за окно с выбором класса
     try:
         classes_raw = fetch_list_classes(config['filepath_xls'])
@@ -92,27 +106,39 @@ def interface_badges():
     for i in classes_raw:
         classes.append(i)
     frame_grade = LabelFrame(text='Класс')
-    frame_grade.place(width=150, height=45, x=10, y=160)
+    frame_grade.place(width=150, height=45, x=160, y=160)
     variable_class = StringVar()
     variable_class.set(classes[0])
     choose_grade = OptionMenu(frame_grade, variable_class,  command=enablebutton_class, *classes)
     choose_grade.place(width=135, x=5)
 
-    #Блок, отвечающий за чекбокс для дипломов
-    frame_diplomes = LabelFrame(text="Для дипломов")
-    frame_diplomes.place(width=150, height=45, x=160, y=160)
+    #Блок, отвечающий за чекбокс для всех классов
+    frame_diplomes = LabelFrame(text="Все классы")
+    frame_diplomes.place(width=100, height=45, x=10, y=210)
     var_diplomes = StringVar()
-    diplomes = Checkbutton(frame_diplomes, text="Все классы", variable=var_diplomes, cursor="hand2", 
+    diplomes = Checkbutton(frame_diplomes, text="Все", variable=var_diplomes, cursor="hand2", 
                            onvalue="disabled", offvalue="normal", command=lambda:switch_dropdown(var_diplomes.get(), choose_grade))
-    diplomes.place(width=135, x=5, y=1)
+    diplomes.place(width=85, x=5, y=1)
 
-    #Блок, отвечающий за окно с выбором слайда
-    slidescount = slides_amount()
-    slides = ["Не выбрано"]
-    if slidescount != 0:  
-        for i in range(1, slidescount+1):
-            slides.append(i)
-    else:
+    #Блок, отвечающий за выбор регистра имён
+    frame_caps = LabelFrame(text='Регистр имён')
+    frame_caps.place(width=200, height=45, x=110, y=210)
+    variable_caps = StringVar()
+    caps_options = ["ЗАГЛАВНЫЕ", "Как в таблице", "Каждое С Заглавной"]
+    caps_values = ["upper", "normal", "title"]
+    variable_caps.set(caps_options[0])
+    choose_caps = OptionMenu(frame_caps, variable_caps, *caps_options, 
+                           command=lambda val: edit_config("caps_mode", caps_values[caps_options.index(val)]))
+    choose_caps.place(width=185, x=5)
+    edit_config("caps_mode", "upper")  # default60)
+    variable_slide = StringVar()
+    variable_slide.set(classes[0])
+    choose_slide = OptionMenu(frame_slide, variable_slide,  command=enablebutton_slide, *slides)
+    choose_slide.place(width=285, x=5, y=3)
+
+    #Блок, отвечающий за кнопку подтверждения настроек
+    submit_button = Button(window, text="Готово", command=lambda:submit(window), cursor="hand2")
+    submit_button.place(width=100, height=25, x=211, y=31
         slides.append("{Нет данных}")
     
     frame_slide = LabelFrame(text='Номер слайда с нужным шаблоном')
@@ -128,7 +154,7 @@ def interface_badges():
 
     #Блок, отвечающий за кнопку отмены
     cancel_button = Button(window, text="Отмена", command=lambda:cancel(window), cursor="hand2")
-    cancel_button.place(width=100, height=25, x=110, y=266)
+    cancel_button.place(width=100, height=25, x=110, y=316)
 
     window.mainloop()
 

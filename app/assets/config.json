@@ -1,12 +1,13 @@
 {
-    "filename_xls": "Scholars.xls",
-    "filename_pptx": "template.pptx",
-    "submitted": false,
-    "button_slide_enabled": false,
-    "button_class_enabled": false,
-    "filepath_xls": "C:/Coding/AutoPapers_(SS2023)_code/tablesus/Scholars.xls",
-    "filepath_pptx": "C:/Coding/AutoPapers_(SS2023)_code/tablesus/template.pptx",
-    "class": "9 \u043a\u043b\u0430\u0441\u0441",
-    "slide": 6,
-    "all": false
+    "filename_xls": "\u041e\u0420\u0413.\u0424\u0410\u0419\u041b \u041a\u041e\u041d\u0424\u0415\u0420\u0415\u041d\u0426\u0418\u042f \u0421\u0418\u041b\u0410\u042d\u0414\u0420 (2).xls",
+    "filename_pptx": "\u0416\u042e\u0420\u0418 \u0411\u0415\u0419\u0414\u0416.pptx",
+    "submitted": true,
+    "button_slide_enabled": true,
+    "button_class_enabled": true,
+    "slides": 0,
+    "all": true,
+    "filepath_xls": "C:/Users/ilyastarcek/Downloads/\u041e\u0420\u0413.\u0424\u0410\u0419\u041b \u041a\u041e\u041d\u0424\u0415\u0420\u0415\u041d\u0426\u0418\u042f \u0421\u0418\u041b\u0410\u042d\u0414\u0420 (2).xls",
+    "filepath_pptx": "C:/Users/ilyastarcek/Downloads/Telegram Desktop/\u0416\u042e\u0420\u0418 \u0411\u0415\u0419\u0414\u0416.pptx",
+    "slide": 1,
+    "class": "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a"
 }

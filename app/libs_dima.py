@@ -5,6 +5,19 @@ from tkinter import messagebox
 import get_excel_list
 import json 
 import os
+import sys
+
+def resource_path(rel_path: str) -> str:
+    """Path to bundled resource (PyInstaller) or normal file (dev)."""
+    base = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base, rel_path)
+
+def exe_dir() -> str:
+    """Folder where the exe (or script) is located."""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.abspath(".")
+
 
 #Функция для изменения конфига. key - ключ в конфиге по которому нужно изменить value - значение в конфиге
 def edit_config(key, value):
@@ -20,11 +33,38 @@ def create_folder():
     if not os.path.exists("result/"):
         os.makedirs("result/")
 
-#Функция, возвращающая конфиг
 def load_config():
-    with open("assets/config.json", 'r') as f:
-        config = json.load(f)
-        return config
+    user_cfg = os.path.join(exe_dir(), "assets", "config.json")
+    if os.path.exists(user_cfg):
+        with open(user_cfg, "r", encoding="utf-8") as f:
+            return json.load(f)
+    bundled_cfg = resource_path(os.path.join("assets", "config.json"))
+    if os.path.exists(bundled_cfg):
+        with open(bundled_cfg, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return create_json()
+
+def create_json():
+    assets_dir = os.path.join(exe_dir(), "assets")
+    os.makedirs(assets_dir, exist_ok=True)
+
+    cfg_path = os.path.join(assets_dir, "config.json")
+    default_cfg = {
+        "filename_xls": "",
+        "filename_pptx": "",
+        "submitted": False,
+        "button_slide_enabled": False,
+        "button_class_enabled": False,
+        "slides": 0,
+        "sheet_index": 0,
+        "caps_mode": "upper"
+    }
+
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        json.dump(default_cfg, f, ensure_ascii=False, indent=2)
+
+    return default_cfg
+
 
 #Функция, обновляющая строки имён файлов в конфиге (просто обновляет на актуальные)
 def update_filenames():
@@ -44,19 +84,6 @@ def update_filenames():
         edit_config("filename_pptx", filename_pptx)
     except:
         edit_config("filename_pptx", "Файл отсутствует")    
-
-#Функция, создающая конфиг при его отсутствии
-def create_json():
-    with open('assets/config.json', 'w') as f:
-        data = {
-                "filename_xls": "\u0424\u0430\u0439\u043b \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442",
-                "filename_pptx": "\u0424\u0430\u0439\u043b \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442",
-                "submitted": False,
-                "button_slide_enabled": False,
-                "button_class_enabled": False,
-                "slides": 0
-                }
-        json.dump(data, f)
 
 #Функция, записывающая значение выбранного класса
 def enablebutton_class(val):
