@@ -16,35 +16,30 @@ def merge_all_classes(dictionary):
 
 
 def replace_placeholder(text, fio_data, caps_mode='upper'):
-    # Apply caps mode
+    # Apply caps mode to all elements in fio_data
     if caps_mode == 'upper':
-        f_name = fio_data[0].upper()
-        i_name = fio_data[1].upper()
-        o_name = fio_data[2].upper()
+        fio_data_processed = [item.upper() for item in fio_data]
     elif caps_mode == 'title':
-        f_name = fio_data[0].title()
-        i_name = fio_data[1].title()
-        o_name = fio_data[2].title()
+        fio_data_processed = [item.title() for item in fio_data]
     else:  # normal
-        f_name = fio_data[0]
-        i_name = fio_data[1]
-        o_name = fio_data[2]
+        fio_data_processed = fio_data
     
-    text = text\
-        .replace("{F}", f_name)\
-        .replace("{I}", i_name)\
-        .replace("{O}", o_name)\
-        .replace("{YE}", str(get_year()))
+    # Replace placeholders based on column letters (A, B, C, D, ...)
+    for i, value in enumerate(fio_data_processed):
+        placeholder = "{" + chr(65 + i) + "}"  # 65 is ASCII for 'A'
+        text = text.replace(placeholder, value)
+    
+    # Special handling for year
+    text = text.replace("{YE}", str(get_year()))
+    
+    # Special handling for gender-based suffix (POL)
     if "{POL}" in text:
         if get_sex(fio_data) == 'f':
             took = 'а'
         else:
             took = ''
         text = text.replace("{POL}", took)
-    if len(fio_data) >= 4:
-        text = text.replace("{WISHES}", fio_data[3])
-    else:
-        text = text.replace("{WISHES}", '')
+    
     return text
 
 

@@ -8,8 +8,6 @@ def read_excel(file_address, sheet_index=0):
         data = xlrd.open_workbook(file_address, formatting_info=True)
         sheet = data.sheet_by_index(sheet_index)
         raw_res = [sheet.row_values(rownum) for rownum in range(sheet.nrows)]
-        for i in range(len(raw_res)):
-            raw_res[i] = raw_res[i][0:4]
         raw_res.pop(0)
         return raw_res
     except:
@@ -54,7 +52,7 @@ def fetch_dict_classes(filepath, sheet_index=0):
     for j in classes:
         res[j] = []
     for i in range(len(unsorted_data)):
-        res[unsorted_data[i][-1]].append(list(unsorted_data[i][0:4]))
+        res[unsorted_data[i][-1]].append(list(unsorted_data[i]))
     
     return res
 
